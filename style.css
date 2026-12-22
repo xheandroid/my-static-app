@@ -86,15 +86,6 @@ a { color: var(--accent-dark); }
   margin-right: auto;
 }
 
-.site-nav { display: flex; gap: 18px; }
-
-.site-nav a {
-  color: var(--text);
-  text-decoration: none;
-}
-
-.site-nav a:hover { color: var(--accent-dark); text-decoration: underline; }
-
 .theme-toggle {
   padding: 6px 12px;
   font-size: 14px;
@@ -113,7 +104,37 @@ a:focus-visible {
   outline-offset: 2px;
 }
 
-/* Local Service section */
+/* Tabs (one panel visible at a time) */
+.tab-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+  padding-top: 24px;
+}
+
+.tab-button {
+  font: inherit;
+  font-weight: 600;
+  padding: 10px 22px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.tab-button:hover { border-color: var(--accent); color: var(--accent-dark); }
+
+.tab-button[aria-selected="true"] {
+  background: var(--accent-dark);
+  border-color: var(--accent-dark);
+  color: var(--card-bg);
+}
+
+.tab-button[aria-selected="true"]:hover { color: var(--card-bg); }
+
+/* Tab panels */
 .section { padding: 48px 0 64px; }
 
 .section h1 {
@@ -216,8 +237,7 @@ a:focus-visible {
   margin: 24px auto 0;
 }
 
-/* Local News section */
-.local-news { border-top: 1px solid var(--border); }
+/* Local News panel */
 
 .local-news h2 {
   font-size: clamp(26px, 4vw, 34px);

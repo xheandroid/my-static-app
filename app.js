@@ -1,8 +1,9 @@
 "use strict";
 
 /* My Static App — starter script.
-   Handles the theme toggle, the Local Service section's dates, and the
-   Local News section's live Patch headlines. */
+   Handles the theme toggle, the Local Service / Local News tabs, the
+   Local Service section's dates, and the Local News section's live
+   Patch headlines. */
 
 // Footer year
 document.getElementById("year").textContent = String(new Date().getFullYear());
@@ -28,6 +29,73 @@ themeToggle.addEventListener("click", () => {
   localStorage.setItem("theme", next);
   applyTheme(next);
 });
+
+// --- Tabs: one panel (Local Service / Local News) visible at a time ------
+// The selected panel's id is kept in the URL fragment (e.g. #local-news)
+// via history.replaceState, so existing links/bookmarks still work.
+// Without JavaScript both panels are shown stacked (see the <noscript>
+// style in index.html).
+
+function initTabs() {
+  const tabs = Array.from(
+    document.querySelectorAll('[role="tab"][aria-controls]')
+  );
+  if (!tabs.length) return;
+
+  const panels = tabs.map((tab) =>
+    document.getElementById(tab.getAttribute("aria-controls"))
+  );
+  if (panels.some((panel) => !panel)) return;
+
+  function activateTab(tab, { focus = false, updateHash = true } = {}) {
+    tabs.forEach((candidate, index) => {
+      const selected = candidate === tab;
+      candidate.setAttribute("aria-selected", String(selected));
+      candidate.tabIndex = selected ? 0 : -1;
+      panels[index].hidden = !selected;
+    });
+    if (focus) tab.focus();
+    if (updateHash) {
+      history.replaceState(null, "", `#${tab.getAttribute("aria-controls")}`);
+    }
+  }
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener("click", () => activateTab(tab));
+
+    // Arrow keys move between tabs (Home/End jump to first/last), per the
+    // ARIA tabs pattern; activation follows focus.
+    tab.addEventListener("keydown", (event) => {
+      let targetIndex = null;
+      if (event.key === "ArrowRight") {
+        targetIndex = (index + 1) % tabs.length;
+      } else if (event.key === "ArrowLeft") {
+        targetIndex = (index - 1 + tabs.length) % tabs.length;
+      } else if (event.key === "Home") {
+        targetIndex = 0;
+      } else if (event.key === "End") {
+        targetIndex = tabs.length - 1;
+      }
+      if (targetIndex !== null) {
+        event.preventDefault();
+        activateTab(tabs[targetIndex], { focus: true });
+      }
+    });
+  });
+
+  function activateFromHash() {
+    const tab = tabs.find(
+      (candidate) =>
+        `#${candidate.getAttribute("aria-controls")}` === location.hash
+    );
+    if (tab) activateTab(tab, { updateHash: false });
+  }
+
+  activateFromHash();
+  window.addEventListener("hashchange", activateFromHash);
+}
+
+initTabs();
 
 // --- Local Service: today / tomorrow / day after (America/New_York) -------
 // The borough calendar is a client-side app: its list URLs look like

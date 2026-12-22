@@ -6,6 +6,12 @@
   <meta name="description" content="Local Service — Glen Rock Borough calendar schedule for today, tomorrow and the day after tomorrow.">
   <title>My Static App</title>
   <link rel="stylesheet" href="style.css">
+  <noscript>
+    <style>
+      .tab-list { display: none; }
+      [role="tabpanel"][hidden] { display: block; }
+    </style>
+  </noscript>
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -14,10 +20,6 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="#local-service">My Static App</a>
-      <nav class="site-nav" aria-label="Main">
-        <a href="#local-service">Local Service</a>
-        <a href="#local-news">Local News</a>
-      </nav>
       <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">
         Dark mode
       </button>
@@ -25,8 +27,39 @@
   </header>
 
   <main id="main">
-    <!-- ===== Local Service (first section) ===== -->
-    <section id="local-service" class="section">
+    <div class="container">
+      <div class="tab-list" role="tablist" aria-label="Main sections">
+        <button
+          type="button"
+          class="tab-button"
+          id="tab-local-service"
+          role="tab"
+          aria-controls="local-service"
+          aria-selected="true"
+        >
+          Local Service
+        </button>
+        <button
+          type="button"
+          class="tab-button"
+          id="tab-local-news"
+          role="tab"
+          aria-controls="local-news"
+          aria-selected="false"
+          tabindex="-1"
+        >
+          Local News
+        </button>
+      </div>
+    </div>
+
+    <!-- ===== Local Service (first tab panel) ===== -->
+    <section
+      id="local-service"
+      class="section"
+      role="tabpanel"
+      aria-labelledby="tab-local-service"
+    >
       <div class="container">
         <h1>Local Service</h1>
         <p class="section-intro">
@@ -108,8 +141,14 @@
       </div>
     </section>
 
-    <!-- ===== Local News (second section) ===== -->
-    <section id="local-news" class="section local-news">
+    <!-- ===== Local News (second tab panel) ===== -->
+    <section
+      id="local-news"
+      class="section local-news"
+      role="tabpanel"
+      aria-labelledby="tab-local-news"
+      hidden
+    >
       <div class="container">
         <h2>Local News</h2>
         <p class="section-intro">
