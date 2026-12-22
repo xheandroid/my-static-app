@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Local Service — Glen Rock Borough calendar schedule for today, tomorrow and the day after tomorrow.">
+  <title>My Static App</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#local-service">My Static App</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="#local-service">Local Service</a>
+      </nav>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">
+        Dark mode
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ===== Local Service (first section) ===== -->
+    <section id="local-service" class="section">
+      <div class="container">
+        <h1>Local Service</h1>
+        <p class="section-intro">
+          Glen Rock Borough schedule for today, tomorrow and the day after
+          tomorrow — public meetings, court sessions and sanitation pickups
+          from the <a href="https://glenrocknj.net/resident/calendar">borough resident calendar</a>.
+        </p>
+
+        <div id="schedule-stale" class="stale-note" hidden>
+          <strong>Schedule snapshot out of date.</strong>
+          This page currently shows December 21–23, 2026. For the current
+          three days, open the borough calendar:
+          <span id="schedule-stale-links"></span>
+        </div>
+
+        <div class="schedule-grid">
+          <article class="day-card" data-date="2026-12-21">
+            <p class="day-relative" data-relative>Today</p>
+            <h2>
+              <time datetime="2026-12-21">Monday, December 21, 2026</time>
+            </h2>
+            <ul class="event-list">
+              <li>
+                <span class="event-time">All day</span>
+                <a href="https://glenrocknj.net/resident/calendar/rear-yard-garbage-pickup-north-west-4-1797811200">Rear Yard Garbage Pickup – North/West</a>
+              </li>
+            </ul>
+            <p class="day-source">
+              <a data-source-link href="https://glenrocknj.net/resident/calendar#year=2026&amp;month=12&amp;day=21&amp;view=list">View this day on the borough calendar ↗</a>
+            </p>
+          </article>
+
+          <article class="day-card" data-date="2026-12-22">
+            <p class="day-relative" data-relative>Tomorrow</p>
+            <h2>
+              <time datetime="2026-12-22">Tuesday, December 22, 2026</time>
+            </h2>
+            <ul class="event-list">
+              <li>
+                <span class="event-time">All day</span>
+                <a href="https://glenrocknj.net/resident/calendar/rear-yard-garbage-pickup-south-east-5-1797897600">Rear Yard Garbage Pickup – South/East</a>
+              </li>
+              <li>
+                <span class="event-time">7:00 PM</span>
+                <a href="https://glenrocknj.net/resident/calendar/board-of-health-3-1797984000">Board of Health</a>
+              </li>
+            </ul>
+            <p class="day-source">
+              <a data-source-link href="https://glenrocknj.net/resident/calendar#year=2026&amp;month=12&amp;day=22&amp;view=list">View this day on the borough calendar ↗</a>
+            </p>
+          </article>
+
+          <article class="day-card" data-date="2026-12-23">
+            <p class="day-relative" data-relative>Day after tomorrow</p>
+            <h2>
+              <time datetime="2026-12-23">Wednesday, December 23, 2026</time>
+            </h2>
+            <ul class="event-list">
+              <li>
+                <span class="event-time">All day</span>
+                <a href="https://glenrocknj.net/resident/calendar/curbside-pickup-cardboard-newspapers-magazines-junk-mail-boroughwide-6-1797984000">Curbside Pickup — Cardboard / Newspapers / Magazines / Junk Mail (Boroughwide)</a>
+              </li>
+              <li>
+                <span class="event-time">3:00 PM</span>
+                <a href="https://glenrocknj.net/resident/calendar/municipal-court-1702411203-1798056000">Municipal Court</a>
+              </li>
+            </ul>
+            <p class="day-source">
+              <a data-source-link href="https://glenrocknj.net/resident/calendar#year=2026&amp;month=12&amp;day=23&amp;view=list">View this day on the borough calendar ↗</a>
+            </p>
+          </article>
+        </div>
+
+        <p class="snapshot-note">
+          Schedule snapshot: December 21–23, 2026, taken from the Glen Rock
+          Borough calendar service. Pickup routes and meetings can change
+          with holidays or weather — always confirm on the borough site.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© <span id="year">2026</span> My Static App · Built with plain HTML, CSS &amp; JavaScript · Hosted on GitHub Pages</p>
+    </div>
+  </footer>
+</body>
+</html>
