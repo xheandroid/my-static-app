@@ -216,6 +216,45 @@ a:focus-visible {
   margin: 24px auto 0;
 }
 
+/* Local News section */
+.local-news { border-top: 1px solid var(--border); }
+
+.local-news h2 {
+  font-size: clamp(26px, 4vw, 34px);
+  margin: 0 0 12px;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.news-list {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  max-width: 760px;
+  display: grid;
+  gap: 12px;
+}
+
+.news-item {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+}
+
+.news-item a {
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--text);
+}
+
+.news-item a:hover { color: var(--accent-dark); text-decoration: underline; }
+
+.news-status {
+  color: var(--muted);
+  text-align: center;
+}
+
 /* Footer */
 .site-footer {
   border-top: 1px solid var(--border);

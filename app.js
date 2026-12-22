@@ -1,7 +1,8 @@
 "use strict";
 
 /* My Static App — starter script.
-   Handles the theme toggle and the Local Service section's dates. */
+   Handles the theme toggle, the Local Service section's dates, and the
+   Local News section's live Patch headlines. */
 
 // Footer year
 document.getElementById("year").textContent = String(new Date().getFullYear());
@@ -131,3 +132,79 @@ function initLocalService() {
 }
 
 initLocalService();
+
+// --- Local News: top 5 Patch headlines, fetched live ----------------------
+// Patch serves an RSS feed for the Ridgewood edition at
+//   https://patch.com/feeds/new-jersey/ridgewood
+// (the edition page links to it as .../articles.rss) and returns CORS
+// headers reflecting the requesting Origin, so this static page can fetch
+// it directly from the browser — no proxy or server needed. Only each
+// item's title is shown, linked to the article on Patch. The feed also
+// mixes in statewide recirculation stories from other Patch editions, so
+// only items published under /new-jersey/ridgewood/ are shown.
+
+const PATCH_FEED_URL = "https://patch.com/feeds/new-jersey/ridgewood";
+const PATCH_PAGE_URL = "https://patch.com/new-jersey/ridgewood";
+
+async function initLocalNews() {
+  const list = document.getElementById("local-news-list");
+  if (!list) return;
+
+  const showError = () => {
+    list.textContent = "";
+    const item = document.createElement("li");
+    item.className = "news-status";
+    item.appendChild(
+      document.createTextNode("Headlines couldn't be loaded. ")
+    );
+    const link = document.createElement("a");
+    link.href = PATCH_PAGE_URL;
+    link.textContent = "Read Ridgewood-Glen Rock news on Patch";
+    item.appendChild(link);
+    list.appendChild(item);
+  };
+
+  try {
+    const response = await fetch(PATCH_FEED_URL);
+    if (!response.ok) throw new Error(`Patch feed: HTTP ${response.status}`);
+    const xmlText = await response.text();
+
+    const doc = new DOMParser().parseFromString(xmlText, "text/xml");
+    if (doc.querySelector("parsererror")) {
+      throw new Error("Patch feed: invalid XML");
+    }
+
+    list.textContent = "";
+    for (const item of doc.querySelectorAll("item")) {
+      if (list.children.length >= 5) break;
+
+      const title = item.querySelector("title")?.textContent.trim();
+      const href = item.querySelector("link")?.textContent.trim();
+      if (!title || !href) continue;
+
+      const url = new URL(href, PATCH_PAGE_URL);
+      if (url.protocol === "http:") url.protocol = "https:";
+      if (
+        url.protocol !== "https:" ||
+        !(url.hostname === "patch.com" || url.hostname.endsWith(".patch.com")) ||
+        !url.pathname.startsWith("/new-jersey/ridgewood/")
+      ) {
+        continue;
+      }
+
+      const li = document.createElement("li");
+      li.className = "news-item";
+      const link = document.createElement("a");
+      link.href = url.href;
+      link.textContent = title;
+      li.appendChild(link);
+      list.appendChild(li);
+    }
+
+    if (!list.children.length) showError();
+  } catch {
+    showError();
+  }
+}
+
+initLocalNews();

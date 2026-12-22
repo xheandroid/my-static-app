@@ -16,6 +16,7 @@
       <a class="brand" href="#local-service">My Static App</a>
       <nav class="site-nav" aria-label="Main">
         <a href="#local-service">Local Service</a>
+        <a href="#local-news">Local News</a>
       </nav>
       <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">
         Dark mode
@@ -104,6 +105,27 @@
           Borough calendar service. Pickup routes and meetings can change
           with holidays or weather — always confirm on the borough site.
         </p>
+      </div>
+    </section>
+
+    <!-- ===== Local News (second section) ===== -->
+    <section id="local-news" class="section local-news">
+      <div class="container">
+        <h2>Local News</h2>
+        <p class="section-intro">
+          Top headlines from
+          <a href="https://patch.com/new-jersey/ridgewood">Patch Ridgewood-Glen Rock</a>,
+          fetched live when this page loads.
+        </p>
+
+        <ul id="local-news-list" class="news-list" aria-live="polite">
+          <li class="news-status">Loading headlines from Patch…</li>
+        </ul>
+        <noscript>
+          <p class="news-status">
+            <a href="https://patch.com/new-jersey/ridgewood">Read Ridgewood-Glen Rock news on Patch</a>
+          </p>
+        </noscript>
       </div>
     </section>
   </main>
