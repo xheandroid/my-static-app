@@ -42,17 +42,6 @@
         <button
           type="button"
           class="tab-button"
-          id="tab-local-service"
-          role="tab"
-          aria-controls="local-service"
-          aria-selected="false"
-          tabindex="-1"
-        >
-          Local Service
-        </button>
-        <button
-          type="button"
-          class="tab-button"
           id="tab-local-news"
           role="tab"
           aria-controls="local-news"
@@ -60,6 +49,17 @@
           tabindex="-1"
         >
           Local News
+        </button>
+        <button
+          type="button"
+          class="tab-button"
+          id="tab-local-service"
+          role="tab"
+          aria-controls="local-service"
+          aria-selected="false"
+          tabindex="-1"
+        >
+          Local Service
         </button>
       </div>
     </div>
@@ -90,7 +90,33 @@
       </div>
     </section>
 
-    <!-- ===== Local Service (second tab panel) ===== -->
+    <!-- ===== Local News (second tab panel) ===== -->
+    <section
+      id="local-news"
+      class="section local-news"
+      role="tabpanel"
+      aria-labelledby="tab-local-news"
+      hidden
+    >
+      <div class="container">
+        <h2>Local News</h2>
+        <p class="section-intro">
+          Top headlines from
+          <a href="https://patch.com/new-jersey/ridgewood">Patch Ridgewood-Glen Rock</a>,
+          fetched live when this page loads.
+        </p>
+
+        <ul id="local-news-list" class="news-list" aria-live="polite">
+          <li class="news-status">Loading headlines from Patch…</li>
+        </ul>
+        <noscript>
+          <p class="news-status">
+            <a href="https://patch.com/new-jersey/ridgewood">Read Ridgewood-Glen Rock news on Patch</a>
+          </p>
+        </noscript>
+      </div>
+    </section>
+    <!-- ===== Local Service (third tab panel) ===== -->
     <section
       id="local-service"
       class="section local-service"
@@ -183,32 +209,6 @@
       </div>
     </section>
 
-    <!-- ===== Local News (third tab panel) ===== -->
-    <section
-      id="local-news"
-      class="section local-news"
-      role="tabpanel"
-      aria-labelledby="tab-local-news"
-      hidden
-    >
-      <div class="container">
-        <h2>Local News</h2>
-        <p class="section-intro">
-          Top headlines from
-          <a href="https://patch.com/new-jersey/ridgewood">Patch Ridgewood-Glen Rock</a>,
-          fetched live when this page loads.
-        </p>
-
-        <ul id="local-news-list" class="news-list" aria-live="polite">
-          <li class="news-status">Loading headlines from Patch…</li>
-        </ul>
-        <noscript>
-          <p class="news-status">
-            <a href="https://patch.com/new-jersey/ridgewood">Read Ridgewood-Glen Rock news on Patch</a>
-          </p>
-        </noscript>
-      </div>
-    </section>
   </main>
 
   <footer class="site-footer">
