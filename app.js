@@ -1,9 +1,9 @@
 "use strict";
 
 /* My Static App — starter script.
-   Handles the theme toggle, the Local Service / Local News tabs, the
-   Local Service section's dates, and the Local News section's live
-   Patch headlines. */
+   Handles the theme toggle, the AP News / Local Service / Local News
+   tabs, the Local Service section's dates, and the live AP and Patch
+   headlines. */
 
 // Footer year
 document.getElementById("year").textContent = String(new Date().getFullYear());
@@ -30,7 +30,7 @@ themeToggle.addEventListener("click", () => {
   applyTheme(next);
 });
 
-// --- Tabs: one panel (Local Service / Local News) visible at a time ------
+// --- Tabs: one panel (AP News / Local Service / Local News) at a time ----
 // The selected panel's id is kept in the URL fragment (e.g. #local-news)
 // via history.replaceState, so existing links/bookmarks still work.
 // Without JavaScript both panels are shown stacked (see the <noscript>
@@ -276,3 +276,81 @@ async function initLocalNews() {
 }
 
 initLocalNews();
+
+// --- AP News: top 5 AP headlines, fetched live ----------------------------
+// apnews.com itself discontinued its RSS feeds in 2024, sends no CORS
+// headers, and answers fetchers with a bot-check page, so a browser
+// cannot fetch the official site directly. AP does publish its Top
+// Stories picks on its own verified Flipboard account; that feed's
+// items link straight to apnews.com articles. It sends no CORS headers
+// either, so it is fetched through the Jina AI reader proxy
+// (r.jina.ai), which returns the feed as markdown with CORS headers;
+// headlines are parsed from its markdown heading links. Only each
+// item's title is shown, linked to the article on apnews.com.
+
+const AP_FEED_URL =
+  "https://flipboard.com/@associatedpress/top-stories-u7govdf1z.rss";
+const AP_PAGE_URL = "https://apnews.com/";
+const AP_FEED_PROXY_URL = `https://r.jina.ai/${AP_FEED_URL}`;
+
+async function initApNews() {
+  const list = document.getElementById("ap-news-list");
+  if (!list) return;
+
+  const showError = () => {
+    list.textContent = "";
+    const item = document.createElement("li");
+    item.className = "news-status";
+    item.appendChild(
+      document.createTextNode("Headlines couldn't be loaded. ")
+    );
+    const link = document.createElement("a");
+    link.href = AP_PAGE_URL;
+    link.textContent = "Read top news on APNews.com";
+    item.appendChild(link);
+    list.appendChild(item);
+  };
+
+  try {
+    const response = await fetch(AP_FEED_PROXY_URL);
+    if (!response.ok) throw new Error(`AP feed: HTTP ${response.status}`);
+    const markdown = await response.text();
+
+    list.textContent = "";
+    for (const match of markdown.matchAll(
+      /^### \[([^\]\n]+)\]\((https?:\/\/[^)\s]+)\)/gm
+    )) {
+      if (list.children.length >= 5) break;
+
+      const title = match[1].trim();
+      const href = match[2].trim();
+      if (!title || !href) continue;
+
+      const url = new URL(href, AP_PAGE_URL);
+      if (url.protocol === "http:") url.protocol = "https:";
+      if (
+        url.protocol !== "https:" ||
+        !(url.hostname === "apnews.com" || url.hostname.endsWith(".apnews.com"))
+      ) {
+        continue;
+      }
+      for (const key of [...url.searchParams.keys()]) {
+        if (key.startsWith("utm_")) url.searchParams.delete(key);
+      }
+
+      const li = document.createElement("li");
+      li.className = "news-item";
+      const link = document.createElement("a");
+      link.href = url.href;
+      link.textContent = title;
+      li.appendChild(link);
+      list.appendChild(li);
+    }
+
+    if (!list.children.length) showError();
+  } catch {
+    showError();
+  }
+}
+
+initApNews();

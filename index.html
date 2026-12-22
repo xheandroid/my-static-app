@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Local Service — Glen Rock Borough calendar schedule for today, tomorrow and the day after tomorrow.">
+  <meta name="description" content="AP News top stories, Glen Rock Local Service schedule, and Patch Ridgewood-Glen Rock headlines.">
   <title>My Static App</title>
   <link rel="stylesheet" href="style.css">
   <noscript>
@@ -19,7 +19,7 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="#local-service">My Static App</a>
+      <a class="brand" href="#ap-news">My Static App</a>
       <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">
         Dark mode
       </button>
@@ -32,10 +32,21 @@
         <button
           type="button"
           class="tab-button"
+          id="tab-ap-news"
+          role="tab"
+          aria-controls="ap-news"
+          aria-selected="true"
+        >
+          AP News
+        </button>
+        <button
+          type="button"
+          class="tab-button"
           id="tab-local-service"
           role="tab"
           aria-controls="local-service"
-          aria-selected="true"
+          aria-selected="false"
+          tabindex="-1"
         >
           Local Service
         </button>
@@ -53,15 +64,42 @@
       </div>
     </div>
 
-    <!-- ===== Local Service (first tab panel) ===== -->
+    <!-- ===== AP News (first tab panel) ===== -->
     <section
-      id="local-service"
-      class="section"
+      id="ap-news"
+      class="section ap-news"
       role="tabpanel"
-      aria-labelledby="tab-local-service"
+      aria-labelledby="tab-ap-news"
     >
       <div class="container">
-        <h1>Local Service</h1>
+        <h1>AP News</h1>
+        <p class="section-intro">
+          Top headlines from the
+          <a href="https://apnews.com/">Associated Press</a>,
+          fetched live when this page loads.
+        </p>
+
+        <ul id="ap-news-list" class="news-list" aria-live="polite">
+          <li class="news-status">Loading headlines from AP…</li>
+        </ul>
+        <noscript>
+          <p class="news-status">
+            <a href="https://apnews.com/">Read top news on APNews.com</a>
+          </p>
+        </noscript>
+      </div>
+    </section>
+
+    <!-- ===== Local Service (second tab panel) ===== -->
+    <section
+      id="local-service"
+      class="section local-service"
+      role="tabpanel"
+      aria-labelledby="tab-local-service"
+      hidden
+    >
+      <div class="container">
+        <h2>Local Service</h2>
         <p class="section-intro">
           Glen Rock Borough schedule for today, tomorrow and the day after
           tomorrow — public meetings, court sessions and sanitation pickups
@@ -141,7 +179,7 @@
       </div>
     </section>
 
-    <!-- ===== Local News (second tab panel) ===== -->
+    <!-- ===== Local News (third tab panel) ===== -->
     <section
       id="local-news"
       class="section local-news"
