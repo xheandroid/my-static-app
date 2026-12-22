@@ -239,8 +239,8 @@ a:focus-visible {
 
 /* Local Service / Local News panels */
 
-.local-news h2,
-.local-service h2 {
+.local-news > .container > h2,
+.local-service > .container > h2 {
   font-size: clamp(26px, 4vw, 34px);
   margin: 0 0 12px;
   text-align: center;

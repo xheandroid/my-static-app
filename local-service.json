@@ -1,0 +1,99 @@
+{
+  "source": "https://glenrocknj.net/resident/calendar",
+  "generatedAt": "2026-12-22",
+  "windowStart": "2026-12-20",
+  "windowEnd": "2027-01-08",
+  "events": [
+    {
+      "title": "Rear Yard Garbage Pickup - North/West",
+      "start": "2026-12-21",
+      "end": "2026-12-21",
+      "allDay": true,
+      "url": "https://glenrocknj.net/resident/calendar/rear-yard-garbage-pickup-north-west-4-1797811200"
+    },
+    {
+      "title": "Rear Yard Garbage Pickup - South/East",
+      "start": "2026-12-22",
+      "end": "2026-12-22",
+      "allDay": true,
+      "url": "https://glenrocknj.net/resident/calendar/rear-yard-garbage-pickup-south-east-5-1797897600"
+    },
+    {
+      "title": "Board of Health",
+      "start": "2026-12-22T19:00:00",
+      "end": null,
+      "allDay": false,
+      "url": "https://glenrocknj.net/resident/calendar/board-of-health-3-1797984000"
+    },
+    {
+      "title": "Curbside Pickup CARDBOARD / Newspapers / Magazines / Junk Mail - Boroughwide",
+      "start": "2026-12-23",
+      "end": "2026-12-23",
+      "allDay": true,
+      "url": "https://glenrocknj.net/resident/calendar/curbside-pickup-cardboard-newspapers-magazines-junk-mail-boroughwide-6-1797984000"
+    },
+    {
+      "title": "Municipal Court",
+      "start": "2026-12-23T15:00:00",
+      "end": null,
+      "allDay": false,
+      "url": "https://glenrocknj.net/resident/calendar/municipal-court-1702411203-1798056000"
+    },
+    {
+      "title": "Curbside Pick Up Aluminum/Tin Cans/Glass & Plastic - North/West",
+      "start": "2026-12-24",
+      "end": "2026-12-24",
+      "allDay": true,
+      "url": "https://glenrocknj.net/resident/calendar/curbside-pick-up-aluminum-tin-cans-glass-plastic-north-west-9-1797465600"
+    },
+    {
+      "title": "Rear Yard Garbage Pickup - North/West",
+      "start": "2026-12-24",
+      "end": "2026-12-24",
+      "allDay": true,
+      "url": "https://glenrocknj.net/resident/calendar/rear-yard-garbage-pickup-north-west-4-1798070400"
+    },
+    {
+      "title": "Rear Yard Garbage Pickup - South/East",
+      "start": "2026-12-26",
+      "end": "2026-12-26",
+      "allDay": true,
+      "url": "https://glenrocknj.net/resident/calendar/rear-yard-garbage-pickup-south-east-5-1798156800"
+    },
+    {
+      "title": "Rear Yard Garbage Pickup - North/West",
+      "start": "2026-12-28",
+      "end": "2026-12-28",
+      "allDay": true,
+      "url": "https://glenrocknj.net/resident/calendar/rear-yard-garbage-pickup-north-west-4-1798416000"
+    },
+    {
+      "title": "Rear Yard Garbage Pickup - South/East",
+      "start": "2026-12-29",
+      "end": "2026-12-29",
+      "allDay": true,
+      "url": "https://glenrocknj.net/resident/calendar/rear-yard-garbage-pickup-south-east-5-1798502400"
+    },
+    {
+      "title": "Curbside Pickup CARDBOARD / Newspapers / Magazines / Junk Mail - Boroughwide",
+      "start": "2026-12-30",
+      "end": "2026-12-30",
+      "allDay": true,
+      "url": "https://glenrocknj.net/resident/calendar/curbside-pickup-cardboard-newspapers-magazines-junk-mail-boroughwide-6-1798588800"
+    },
+    {
+      "title": "Curbside Pick Up Aluminum/Tin Cans/Glass & Plastic - South/East",
+      "start": "2026-12-31",
+      "end": "2026-12-31",
+      "allDay": true,
+      "url": "https://glenrocknj.net/resident/calendar/curbside-pick-up-aluminum-tin-cans-glass-plastic-south-east-3-1798070401"
+    },
+    {
+      "title": "Rear Yard Garbage Pickup - North/West",
+      "start": "2026-12-31",
+      "end": "2026-12-31",
+      "allDay": true,
+      "url": "https://glenrocknj.net/resident/calendar/rear-yard-garbage-pickup-north-west-4-1798675200"
+    }
+  ]
+}

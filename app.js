@@ -98,16 +98,17 @@ function initTabs() {
 initTabs();
 
 // --- Local Service: today / tomorrow / day after (America/New_York) -------
-// The borough calendar is a client-side app: its list URLs look like
-//   https://glenrocknj.net/resident/calendar#year=2026&month=12&day=21&view=list
-// The fragment is never sent to the server, and the underlying events
-// service requires a same-origin session POST (no CORS), so a static page
-// cannot fetch it directly. This page therefore embeds a snapshot of the
-// schedule (see the cards in index.html) and:
-//   * builds each card's source link by filling in year/month/day, and
-//   * detects when the snapshot dates no longer match the real
-//     today/tomorrow/day-after, then offers links generated for the
-//     current dates.
+// The borough calendar's events endpoint is a plain GET (no session or
+// token), but it sends no CORS headers and the borough site's WAF
+// challenges datacenter/proxy fetchers, so a browser cannot fetch it
+// live. Instead a scheduled GitHub Actions job
+// (.github/workflows/update-local-service.yml, running
+// scripts/update_local_service.py) fetches the events into the
+// same-origin local-service.json; this script renders the current
+// three days from that JSON whenever its window covers them. The
+// static cards embedded in index.html are the fallback (no-JS, or JSON
+// missing/stale): their dates are checked against today, and when they
+// no longer match, links for the current dates are offered instead.
 
 const TIME_ZONE = "America/New_York";
 const RELATIVE_LABELS = ["Today", "Tomorrow", "Day after tomorrow"];
@@ -156,7 +157,7 @@ function formatDay(date) {
   }).format(date);
 }
 
-function initLocalService() {
+function initLocalServiceSnapshot() {
   const cards = document.querySelectorAll(".day-card[data-date]");
   if (!cards.length) return;
 
@@ -197,6 +198,135 @@ function initLocalService() {
     }
   });
   staleNote.hidden = false;
+}
+
+function formatFullDay(date) {
+  return new Intl.DateTimeFormat("en-US", {
+    timeZone: "UTC",
+    weekday: "long",
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+  }).format(date);
+}
+
+// Event starts from the borough endpoint are floating local wall times
+// ("2026-12-22" for all-day, "2026-12-22T19:00:00" otherwise), so the
+// date and time labels are read straight from the string components.
+function formatEventTime(event) {
+  const match = event.start.match(/T(\d{2}):(\d{2})/);
+  if (event.allDay || !match) return "All day";
+  let hour = Number(match[1]);
+  const suffix = hour >= 12 ? "PM" : "AM";
+  hour = hour % 12 || 12;
+  return `${hour}:${match[2]} ${suffix}`;
+}
+
+async function renderLocalServiceFromJson(todayParts) {
+  const grid = document.querySelector(".schedule-grid");
+  if (!grid) return false;
+
+  const response = await fetch("local-service.json", { cache: "no-cache" });
+  if (!response.ok) return false;
+  const data = await response.json();
+  if (!Array.isArray(data.events) || !data.windowStart || !data.windowEnd) {
+    return false;
+  }
+
+  const days = RELATIVE_LABELS.map((label, index) => ({
+    label,
+    parts: datePlusDays(todayParts, index),
+  }));
+  // Only use the JSON while its fetch window covers all three days;
+  // otherwise the embedded snapshot below is the fresher source.
+  if (
+    isoDate(days[0].parts) < data.windowStart ||
+    isoDate(days[days.length - 1].parts) >= data.windowEnd
+  ) {
+    return false;
+  }
+
+  const fragment = document.createDocumentFragment();
+  for (const { label, parts } of days) {
+    const dateKey = isoDate(parts);
+    const card = document.createElement("article");
+    card.className = "day-card";
+    card.dataset.date = dateKey;
+
+    const relative = document.createElement("p");
+    relative.className = "day-relative";
+    relative.textContent = label;
+    card.appendChild(relative);
+
+    const heading = document.createElement("h2");
+    const time = document.createElement("time");
+    time.dateTime = dateKey;
+    time.textContent = formatFullDay(parts.date);
+    heading.appendChild(time);
+    card.appendChild(heading);
+
+    const list = document.createElement("ul");
+    list.className = "event-list";
+    const dayEvents = data.events.filter(
+      (event) => typeof event.start === "string" && event.start.slice(0, 10) === dateKey
+    );
+    if (!dayEvents.length) {
+      const item = document.createElement("li");
+      item.textContent = "No events scheduled.";
+      list.appendChild(item);
+    }
+    for (const event of dayEvents) {
+      let url;
+      try {
+        url = new URL(event.url);
+      } catch {
+        continue;
+      }
+      if (
+        url.protocol !== "https:" ||
+        !(url.hostname === "glenrocknj.net" || url.hostname.endsWith(".glenrocknj.net")) ||
+        !event.title
+      ) {
+        continue;
+      }
+      const item = document.createElement("li");
+      const eventTime = document.createElement("span");
+      eventTime.className = "event-time";
+      eventTime.textContent = formatEventTime(event);
+      item.appendChild(eventTime);
+      item.appendChild(document.createTextNode(" "));
+      const link = document.createElement("a");
+      link.href = url.href;
+      link.textContent = event.title;
+      item.appendChild(link);
+      list.appendChild(item);
+    }
+    card.appendChild(list);
+
+    const source = document.createElement("p");
+    source.className = "day-source";
+    const sourceLink = document.createElement("a");
+    sourceLink.href = sourceUrl(parts);
+    sourceLink.textContent = "View this day on the borough calendar ↗";
+    source.appendChild(sourceLink);
+    card.appendChild(source);
+
+    fragment.appendChild(card);
+  }
+
+  grid.replaceChildren(fragment);
+  const staleNote = document.getElementById("schedule-stale");
+  if (staleNote) staleNote.hidden = true;
+  return true;
+}
+
+async function initLocalService() {
+  try {
+    if (await renderLocalServiceFromJson(newYorkParts(new Date()))) return;
+  } catch {
+    // Fall through to the embedded snapshot cards.
+  }
+  initLocalServiceSnapshot();
 }
 
 initLocalService();
