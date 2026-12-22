@@ -332,17 +332,85 @@ async function initLocalService() {
 initLocalService();
 
 // --- Local News: top 5 Patch headlines, fetched live ----------------------
-// Patch serves an RSS feed for the Ridgewood edition at
-//   https://patch.com/feeds/new-jersey/ridgewood
-// (the edition page links to it as .../articles.rss) and returns CORS
-// headers reflecting the requesting Origin, so this static page can fetch
-// it directly from the browser — no proxy or server needed. Only each
-// item's title is shown, linked to the article on Patch. The feed also
-// mixes in statewide recirculation stories from other Patch editions, so
-// only items published under /new-jersey/ridgewood/ are shown.
+// The headlines are taken from the edition page itself
+// (https://patch.com/new-jersey/ridgewood), in the order Patch presents
+// them there: the article cards in its #newsfeed section. That order is
+// editorial (hero story first, then the feed) and includes nearby
+// communities' stories Patch features on this page — e.g. a Franklin
+// Lakes story filed under the Wyckoff edition — which an RSS feed
+// filtered to /new-jersey/ridgewood/ URLs would miss. Patch returns
+// CORS headers reflecting the requesting Origin for both the page and
+// its RSS feed (https://patch.com/feeds/new-jersey/ridgewood), so this
+// static page can fetch them directly from the browser — no proxy or
+// server needed. Only each headline's title is shown, linked to the
+// article on Patch. The RSS feed is kept as a fallback if the homepage
+// markup or fetch fails.
 
-const PATCH_FEED_URL = "https://patch.com/feeds/new-jersey/ridgewood";
 const PATCH_PAGE_URL = "https://patch.com/new-jersey/ridgewood";
+const PATCH_FEED_URL = "https://patch.com/feeds/new-jersey/ridgewood";
+
+function toPatchArticleUrl(href) {
+  let url;
+  try {
+    url = new URL(href, PATCH_PAGE_URL);
+  } catch {
+    return null;
+  }
+  if (url.protocol === "http:") url.protocol = "https:";
+  if (
+    url.protocol !== "https:" ||
+    !(url.hostname === "patch.com" || url.hostname.endsWith(".patch.com")) ||
+    url.pathname.includes("/business/")
+  ) {
+    return null;
+  }
+  return url;
+}
+
+async function fetchPatchHeadlinesFromPage() {
+  const response = await fetch(PATCH_PAGE_URL);
+  if (!response.ok) throw new Error(`Patch page: HTTP ${response.status}`);
+  const html = await response.text();
+  const doc = new DOMParser().parseFromString(html, "text/html");
+
+  let anchors = doc.querySelectorAll("#newsfeed article h2 a");
+  if (!anchors.length) anchors = doc.querySelectorAll("article h2 a");
+
+  const items = [];
+  const seen = new Set();
+  for (const anchor of anchors) {
+    if (items.length >= 5) break;
+    const title = anchor.textContent.trim();
+    const url = toPatchArticleUrl(anchor.getAttribute("href") || "");
+    if (!title || !url || seen.has(url.href)) continue;
+    seen.add(url.href);
+    items.push({ title, url });
+  }
+  return items;
+}
+
+async function fetchPatchHeadlinesFromFeed() {
+  const response = await fetch(PATCH_FEED_URL);
+  if (!response.ok) throw new Error(`Patch feed: HTTP ${response.status}`);
+  const xmlText = await response.text();
+
+  const doc = new DOMParser().parseFromString(xmlText, "text/xml");
+  if (doc.querySelector("parsererror")) {
+    throw new Error("Patch feed: invalid XML");
+  }
+
+  const items = [];
+  for (const item of doc.querySelectorAll("item")) {
+    if (items.length >= 5) break;
+    const title = item.querySelector("title")?.textContent.trim();
+    const url = toPatchArticleUrl(
+      item.querySelector("link")?.textContent.trim() || ""
+    );
+    if (!title || !url) continue;
+    items.push({ title, url });
+  }
+  return items;
+}
 
 async function initLocalNews() {
   const list = document.getElementById("local-news-list");
@@ -362,46 +430,33 @@ async function initLocalNews() {
     list.appendChild(item);
   };
 
+  let items = [];
   try {
-    const response = await fetch(PATCH_FEED_URL);
-    if (!response.ok) throw new Error(`Patch feed: HTTP ${response.status}`);
-    const xmlText = await response.text();
-
-    const doc = new DOMParser().parseFromString(xmlText, "text/xml");
-    if (doc.querySelector("parsererror")) {
-      throw new Error("Patch feed: invalid XML");
-    }
-
-    list.textContent = "";
-    for (const item of doc.querySelectorAll("item")) {
-      if (list.children.length >= 5) break;
-
-      const title = item.querySelector("title")?.textContent.trim();
-      const href = item.querySelector("link")?.textContent.trim();
-      if (!title || !href) continue;
-
-      const url = new URL(href, PATCH_PAGE_URL);
-      if (url.protocol === "http:") url.protocol = "https:";
-      if (
-        url.protocol !== "https:" ||
-        !(url.hostname === "patch.com" || url.hostname.endsWith(".patch.com")) ||
-        !url.pathname.startsWith("/new-jersey/ridgewood/")
-      ) {
-        continue;
-      }
-
-      const li = document.createElement("li");
-      li.className = "news-item";
-      const link = document.createElement("a");
-      link.href = url.href;
-      link.textContent = title;
-      li.appendChild(link);
-      list.appendChild(li);
-    }
-
-    if (!list.children.length) showError();
+    items = await fetchPatchHeadlinesFromPage();
   } catch {
+    items = [];
+  }
+  if (!items.length) {
+    try {
+      items = await fetchPatchHeadlinesFromFeed();
+    } catch {
+      items = [];
+    }
+  }
+  if (!items.length) {
     showError();
+    return;
+  }
+
+  list.textContent = "";
+  for (const { title, url } of items) {
+    const li = document.createElement("li");
+    li.className = "news-item";
+    const link = document.createElement("a");
+    link.href = url.href;
+    link.textContent = title;
+    li.appendChild(link);
+    list.appendChild(li);
   }
 }
 
