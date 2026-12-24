@@ -112,10 +112,12 @@ a:focus-visible {
 /* Tabs (one panel visible at a time) */
 .tab-list {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   gap: 8px;
   justify-content: center;
   padding-top: 24px;
+  overflow-x: auto;
+  padding-bottom: 8px;
 }
 
 .tab-button {
@@ -127,6 +129,7 @@ a:focus-visible {
   background: var(--card-bg);
   color: var(--muted);
   cursor: pointer;
+  white-space: nowrap;
 }
 
 .tab-button:hover { border-color: var(--accent); color: var(--accent-dark); }
