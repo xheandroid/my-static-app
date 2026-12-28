@@ -1,23 +1,9 @@
 {
   "source": "https://glenrocknj.net/resident/calendar",
-  "generatedAt": "2026-12-26",
-  "windowStart": "2026-12-24",
-  "windowEnd": "2027-01-12",
+  "generatedAt": "2026-12-28",
+  "windowStart": "2026-12-26",
+  "windowEnd": "2027-01-14",
   "events": [
-    {
-      "title": "Curbside Pick Up Aluminum/Tin Cans/Glass & Plastic - North/West",
-      "start": "2026-12-24",
-      "end": "2026-12-24",
-      "allDay": true,
-      "url": "https://glenrocknj.net/resident/calendar/curbside-pick-up-aluminum-tin-cans-glass-plastic-north-west-9-1797465600"
-    },
-    {
-      "title": "Rear Yard Garbage Pickup - North/West",
-      "start": "2026-12-24",
-      "end": "2026-12-24",
-      "allDay": true,
-      "url": "https://glenrocknj.net/resident/calendar/rear-yard-garbage-pickup-north-west-4-1798070400"
-    },
     {
       "title": "Rear Yard Garbage Pickup - South/East",
       "start": "2026-12-26",
