@@ -1,16 +1,9 @@
 {
   "source": "https://glenrocknj.net/resident/calendar",
-  "generatedAt": "2026-12-28",
-  "windowStart": "2026-12-26",
-  "windowEnd": "2027-01-14",
+  "generatedAt": "2026-12-29",
+  "windowStart": "2026-12-27",
+  "windowEnd": "2027-01-15",
   "events": [
-    {
-      "title": "Rear Yard Garbage Pickup - South/East",
-      "start": "2026-12-26",
-      "end": "2026-12-26",
-      "allDay": true,
-      "url": "https://glenrocknj.net/resident/calendar/rear-yard-garbage-pickup-south-east-5-1798156800"
-    },
     {
       "title": "Rear Yard Garbage Pickup - North/West",
       "start": "2026-12-28",
