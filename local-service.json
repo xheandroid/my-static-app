@@ -1,23 +1,9 @@
 {
   "source": "https://glenrocknj.net/resident/calendar",
-  "generatedAt": "2026-12-29",
-  "windowStart": "2026-12-27",
-  "windowEnd": "2027-01-15",
+  "generatedAt": "2027-01-01",
+  "windowStart": "2026-12-30",
+  "windowEnd": "2027-01-18",
   "events": [
-    {
-      "title": "Rear Yard Garbage Pickup - North/West",
-      "start": "2026-12-28",
-      "end": "2026-12-28",
-      "allDay": true,
-      "url": "https://glenrocknj.net/resident/calendar/rear-yard-garbage-pickup-north-west-4-1798416000"
-    },
-    {
-      "title": "Rear Yard Garbage Pickup - South/East",
-      "start": "2026-12-29",
-      "end": "2026-12-29",
-      "allDay": true,
-      "url": "https://glenrocknj.net/resident/calendar/rear-yard-garbage-pickup-south-east-5-1798502400"
-    },
     {
       "title": "Curbside Pickup CARDBOARD / Newspapers / Magazines / Junk Mail - Boroughwide",
       "start": "2026-12-30",
