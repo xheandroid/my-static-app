@@ -1,16 +1,9 @@
 {
   "source": "https://glenrocknj.net/resident/calendar",
-  "generatedAt": "2027-01-01",
-  "windowStart": "2026-12-30",
-  "windowEnd": "2027-01-18",
+  "generatedAt": "2027-01-02",
+  "windowStart": "2026-12-31",
+  "windowEnd": "2027-01-19",
   "events": [
-    {
-      "title": "Curbside Pickup CARDBOARD / Newspapers / Magazines / Junk Mail - Boroughwide",
-      "start": "2026-12-30",
-      "end": "2026-12-30",
-      "allDay": true,
-      "url": "https://glenrocknj.net/resident/calendar/curbside-pickup-cardboard-newspapers-magazines-junk-mail-boroughwide-6-1798588800"
-    },
     {
       "title": "Curbside Pick Up Aluminum/Tin Cans/Glass & Plastic - South/East",
       "start": "2026-12-31",
